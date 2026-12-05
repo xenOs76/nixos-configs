@@ -1,7 +1,7 @@
 {inputs, pkgs, ...}: {
   home-manager.users.xeno = {
     home.packages = [
-      inputs.nixpkgs-terraform.packages.${pkgs.system}."terraform-1.14"
+      inputs.nixpkgs-terraform.packages.${pkgs.stdenv.hostPlatform.system}."terraform-1.14"
     ];
   };
 }

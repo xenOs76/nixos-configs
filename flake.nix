@@ -2,22 +2,22 @@
   description = "Homelab NixOS flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nvf = {
-      url = "github:NotAShelf/nvf/07d5eb208b8f16306b10342b634da7e07e926fa5"; # 2026-07-24
+      url = "github:NotAShelf/nvf/36c2bc3995208871b1e631a82ab078770c6d6ee1"; # matches os76-nvf 0.1.0
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nvfOs76 = {
-      url = "git+https://git.priv.os76.xyz/xeno/os76-nvf?ref=refs/tags/0.0.32";
+      url = "git+https://git.priv.os76.xyz/xeno/os76-nvf?ref=refs/tags/0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -33,7 +33,7 @@
     };
 
     catppuccin = {
-      url = "github:catppuccin/nix/release-26.05";
+      url = "github:catppuccin/nix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -128,9 +128,6 @@
 
       nixpkgsConfig = {
         allowUnfree = true;
-        permittedInsecurePackages = [
-          "pnpm-9.15.9"
-        ];
       };
 
       nvfOs76Ide = nvf.lib.neovimConfiguration {
@@ -145,11 +142,6 @@
           "${nvfOs76}/modules/nvim/ide/default.nix"
         ];
         extraSpecialArgs = {
-          inherit nixpkgs-terraform;
-          pkgsUnstable = import nixpkgsUnstable {
-            inherit system;
-            config.allowUnfree = true;
-          };
           inherit gitlineage-repo;
         };
       };
@@ -177,10 +169,10 @@
               {
                 _module.args = {
                   pkgsUnstable = import nixpkgsUnstable {
-                    inherit (pkgs) system;
+                    system = pkgs.stdenv.hostPlatform.system;
                     config.allowUnfree = true;
                   };
-                  nurpkgs = nur.legacyPackages.${pkgs.system};
+                  nurpkgs = nur.legacyPackages.${pkgs.stdenv.hostPlatform.system};
                   os76Pkgs = import nurOs76 { inherit pkgs; };
                   os76PrivPkgs = import nurOs76Priv { inherit pkgs; };
                 };
@@ -238,7 +230,6 @@
                 home-manager.sharedModules = [
                   inputs.sops-nix.homeManagerModules.sops
                   inputs.catppuccin.homeModules.catppuccin
-                  ./modules/common/catppuccin-whiskers.nix
                   { home.packages = [ nvfOs76Ide.neovim ]; }
                 ];
                 home-manager.users.xeno = import ./home-xeno.nix;
@@ -268,10 +259,10 @@
               {
                 _module.args = {
                   pkgsUnstable = import nixpkgsUnstable {
-                    inherit (pkgs) system;
+                    system = pkgs.stdenv.hostPlatform.system;
                     config.allowUnfree = true;
                   };
-                  nurpkgs = nur.legacyPackages.${pkgs.system};
+                  nurpkgs = nur.legacyPackages.${pkgs.stdenv.hostPlatform.system};
                   os76Pkgs = import nurOs76 { inherit pkgs; };
                 };
               }
@@ -312,7 +303,6 @@
                 home-manager.sharedModules = [
                   inputs.sops-nix.homeManagerModules.sops
                   inputs.catppuccin.homeModules.catppuccin
-                  ./modules/common/catppuccin-whiskers.nix
                   { home.packages = [ nvfOs76Ide.neovim ]; }
                 ];
                 home-manager.users.xeno = import ./home-xeno.nix;

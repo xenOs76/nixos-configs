@@ -30,7 +30,10 @@ in {
 
   boot = {
     loader = {
-      systemd-boot.enable = true;
+      systemd-boot = {
+        enable = true;
+        graceful = true;
+      };
       efi.canTouchEfiVariables = true;
     };
     plymouth.enable = true;
@@ -92,7 +95,6 @@ in {
 
   environment.systemPackages = with pkgs; [
     bat
-    bat
     bat-extras.batman
     curl
     dig
@@ -110,8 +112,7 @@ in {
     lsof
     netcat
     nixfmt
-    nixpkgs-fmt
-    openssl_3
+    openssl
     ripgrep
     screen
     sops

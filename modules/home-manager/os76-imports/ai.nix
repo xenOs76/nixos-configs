@@ -12,7 +12,7 @@
     # pkgsUnstable.cursor-clip
 
     # IDE
-    pkgsUnstable.antigravity-ide-fhs
+    pkgsUnstable.antigravity-ide.fhs
     # pkgsUnstable.code-cursor-fhs
 
     # MCP servers

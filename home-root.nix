@@ -1,5 +1,9 @@
 {pkgs, ...}: {
   home.stateVersion = "26.05";
+  catppuccin = {
+    enable = true;
+    autoEnable = false;
+  };
   home.packages = with pkgs; [
     httpie
     eza

@@ -13,7 +13,6 @@ in
     ghostscript_headless
     glow
     hey
-    minio-client
     pass
     poppler-utils
     television
@@ -29,7 +28,8 @@ in
     aria2
     socat
     nmap
-    kcat
+    # TODO: Drop libserdes override once nixpkgs fixes libserdes-8.3.0 against glibc 2.44 (once_flag collision)
+    (kcat.override { libserdes = null; })
 
     # misc
     gawk
