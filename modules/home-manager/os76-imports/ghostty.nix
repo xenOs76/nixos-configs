@@ -1,14 +1,4 @@
 {pkgs, ...}: {
-  home.file = {
-    # https://github.com/sahaj-b/ghostty-cursor-shaders
-    ".config/ghostty/ripple_cursor.glsl".text = builtins.readFile (
-      builtins.fetchurl {
-        url = "https://raw.githubusercontent.com/sahaj-b/ghostty-cursor-shaders/refs/heads/main/ripple_cursor.glsl";
-        sha256 = "sha256:115qv32dw5ppxnzgw5vq1sx2vhhcfjw5h77k1k3hgp42czcnc221";
-      }
-    );
-  };
-
   programs.ghostty = {
     enable = true;
     package = pkgs.ghostty;
@@ -24,7 +14,8 @@
       # Default 10MB, now 30 MB
       scrollback-limit = "31457280";
 
-      copy-on-select = "clipboard";
+      copy-on-select = "both";
+      middle-click-action = "clipboard-paste";
       app-notifications = "no-clipboard-copy";
       #right-click-action = "paste";
 

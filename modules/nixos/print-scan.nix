@@ -4,8 +4,7 @@
     airscan
     sane-airscan
     sane-backends
-    sane-frontends
-    xsane
+    simple-scan
     # skanlite??
   ];
 

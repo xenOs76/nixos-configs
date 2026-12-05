@@ -11,11 +11,11 @@
     ./virtualization.nix
     # ./nixvim
     ./desktop-manager.nix
-    ../common/catppuccin-whiskers.nix
   ];
 
   catppuccin = {
     enable = true;
+    autoEnable = true;
     flavor = "frappe";
     accent = "mauve";
     grub.enable = true;

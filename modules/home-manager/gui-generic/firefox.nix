@@ -196,7 +196,7 @@ in
 
         search = {
           force = true;
-          default = "g"; # Google
+          default = "google"; # Google
           privateDefault = "ddg"; # DuckDuckGo
           engines = {
             bing.metaData.hidden = true;

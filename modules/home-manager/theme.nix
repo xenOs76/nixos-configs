@@ -1,6 +1,7 @@
 {pkgs, ...}: {
   catppuccin = {
     enable = true;
+    autoEnable = true;
     flavor = "frappe";
     accent = "peach";
 

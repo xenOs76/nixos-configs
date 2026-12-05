@@ -186,7 +186,7 @@
       # ];
       #
       # Command line options for the CTRL-R keybinding.
-      historyWidgetOptions = [ "--height 20%" ];
+      historyWidget.options = [ "--height 20%" ];
     };
 
     bat = {
@@ -293,7 +293,7 @@
     ".ideavimrc".text = builtins.readFile (
       builtins.fetchurl {
         url = "https://raw.githubusercontent.com/cufarvid/lazy-idea/refs/heads/main/lazy-idea.vim";
-        sha256 = "sha256:0q6li6hh5v2z225py25b5ykp6bhjqplw603g81lka6ihab394div";
+        sha256 = "sha256:0zapcsmcfz5mgln2qgbc1iz7x0323cifwcd683cwp9b02aszkl8d";
       }
     );
 

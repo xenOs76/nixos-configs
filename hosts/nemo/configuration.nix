@@ -44,6 +44,8 @@ in {
     ];
   };
 
+  fileSystems."/".options = [ "x-systemd.device-timeout=infinity" ];
+
   environment.etc.crypttab = {
     mode = "0600";
     text = ''

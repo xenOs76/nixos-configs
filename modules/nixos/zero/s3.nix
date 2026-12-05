@@ -7,22 +7,6 @@
   garage_enable = true;
   garage_data_basedir = "/data/store-btrfs/garage";
   garage_root_domain = "0.os76.xyz";
-
-  garageWebuiAdmin = pkgs.writeScriptBin "garage-webui-admin" ''
-    #!${pkgs.bash}/bin/bash
-    set -euo pipefail
-
-    set -a
-    # shellcheck source=/dev/null
-    source ${config.sops.templates."garage-env".path}
-    set +a
-
-    export API_ADMIN_KEY="''${GARAGE_ADMIN_TOKEN}"
-    export API_BASE_URL="''${API_BASE_URL:-http://127.0.0.1:3903}"
-    export THEME="Dimm"
-
-    exec ${lib.getExe pkgs.garage-webui}
-  '';
 in {
   sops.secrets = {
     "garage_rpc_secret" = {};
@@ -41,9 +25,7 @@ in {
     '';
   };
 
-  environment.systemPackages = lib.optionals garage_enable [
-    garageWebuiAdmin
-  ];
+  # garage-webui was removed in nixpkgs 26.11 (unmaintained upstream).
 
   users.groups.garage = {};
   users.users.garage = {
